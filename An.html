@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Antonio Gabriel para Yasmin Bispo</title>
+  <meta name="description" content="Uma história real e emocionante de amor entre Antonio Gabriel e Yasmin Bispo.">
+
+  <style>
+    :root {
+      --accent: #ffd166;
+      --accent-2: #8be9fd;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Inter, sans-serif;
+
+      /* Papel de parede */
+      background: url('IMG/GaYa.JPG') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Camada de escurecimento para texto legível */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      color: white;
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.6),
+                   0 0 20px rgba(139, 233, 253, 0.4);
+    }
+
+    .start-btn {
+      appearance: none;
+      border: 0;
+      padding: 18px 46px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--accent), #ffb74d);
+      color: #082033;
+      cursor: pointer;
+      box-shadow: 0 6px 30px rgba(255, 209, 102, 0.4),
+                   inset 0 -6px 20px rgba(0, 0, 0, 0.12);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .start-btn:active {
+      transform: translateY(2px) scale(.97);
+    }
+
+    .start-btn:hover {
+      box-shadow: 0 8px 40px rgba(255, 209, 102, 0.6);
+      transform: scale(1.03);
+    }
+
+    .story {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      padding: 40px 20px;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.6s ease, transform 1s ease;
+      transform: translateY(20px);
+      font-family: Inter, sans-serif;
+    }
+
+    .story.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .story h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .block:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .block img {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .block p {
+      max-width: 400px;
+      line-height: 1.6;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Pequeno carrossel no final */
+    .carousel-container.small-carousel {
+      perspective: 800px;
+      height: 240px;
+      margin: 40px auto 80px auto;
+      max-width: 800px;
+      position: relative;
+    }
+
+    .carousel {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%);
+      animation: rotate 20s infinite linear;
+    }
+
+    .carousel img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-style: preserve-3d;
+      width: 120px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(2, 6, 23, 0.3);
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .carousel img:hover {
+      box-shadow: 0 6px 12px rgba(2, 6, 23, 0.3);
+      transform: none;
+    }
+
+    @keyframes rotate {
+      from { transform: translate(-50%, -50%) rotateY(0deg); }
+      to { transform: translate(-50%, -50%) rotateY(360deg); }
+    }
+
+    /* Modal de imagem expandida */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 60vh;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    }
+
+    .modal p {
+      font-size: 1.1rem;
+      max-width: 700px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    /* Responsividade */
+    @media (max-width: 480px) {
+      .block {
+        flex-direction: column !important;
+        text-align: center;
+      }
+      .block img {
+        width: 100%;
+        height: auto;
+      }
+      .carousel-container.small-carousel {
+        height: 180px;
+      }
+      .carousel img {
+        width: 80px;
+        height: 100px;
+      }
+    }
+  </style>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="center" id="intro">
+    <h1>Antonio Gabriel<br>para<br>Yasmin Bispo</h1>
+    <button class="start-btn" id="start">COMEÇAR</button>
+  </div>
+
+  <div class="story" id="story">
+    <h2>Nossa História</h2>
+
+    <!-- Exemplo de imagem com alt detalhado -->
+    <div class="block">
+      <img src="IMG/Foto1.png" alt="Gabriel no segundo ano do ensino médio, sonhando com a Etec">
+    <p>No segundo ano do ensino médio, eu estava decidido a arrumar um emprego. Foi então que me sugeriram me inscrever na Etec de Franco da Rocha. Realizei a prova e esperava pelo pior, por que não me esforçei a faze-la. Passado-se um tempo, assim que cheguei em casa, o telefone tocou. Passei o celular para minha irmã, por que estava comendo pão de queijo. Ela ouviu atentamente e respondeu: — “Ele quer.”, "Eu quero o que?", "Entrar na Etec!" "E o que? E o meu serviço na Jandaia?", "Não sei, só estuda". E foi assim que entrei. Quase por acaso — ou assim parecia. Mas hoje eu sei que Deus escreve certo até nas linhas mais tortas da vida.</p>
+  </div>
+
+  <div class="block">
+    <img src="IMG/Foto2.png" alt="Foto 2">
+    <p>Estava no segundo andar da Etec, perto da escada, quando senti algo — uma sensação súbita, estranha e ao mesmo tempo suave — me dizer: “Olha para trás.” E a vi. Me apaixonei naquele instante. Não por um corpo(tanto que achei que ela não tinha nada estava a vendo de costas), mas por sua presença. Ela usava uma blusa cinza com pérolas, calça jeans simples, cabelos lisos com detalhes dourados e um rosto com um sorriso leve e espontâneo. Foi naquele corredor que algo nasceu em mim.</p>
+  </div>
+
+  <div class="block">
+    <img src="IMG/Foto3.png" alt="Foto 3">
+    <p>Meus amigos não sabiam quem ela era. Ninguém parecia conhecê-la, estranho pois todos eram canalhas sem jeito, Foi como se só eu a tivesse visto naquele momento. Naquela época, meus pais achavam que eu era gay e tentavam forçar relacionamentos. Mas nunca aceitei a ideia de forçar sentimento. Sempre vi a mulher como criação preciosa de Deus — algo sagrado, para ser respeitado com verdade.</p>
+  </div>
+
+<div class="block">
+  <img src="IMG/Foto4.png" alt="Foto 4">
+  <p>
+    Meu pai me colocou para trabalhar em uma mecânica. Era um ambiente barulhento, cheio de graxa e brincadeiras pesadas. Embora o trabalho fosse digno, eu me sentia deslocado. Às vezes, me chamavam de vagabundo, outras vezes riam do meu jeito mais calado. Mesmo assim, suportei — porque sabia que precisava crescer.
+    <br><br>
+    Um dia, voltando cansado para casa, minha mãe me chamou para ir ao mercado. Eu não queria ir. Estava desanimado, suado, e com a mente cheia. Fui de pijama mesmo, sem pensar muito. E isso era estranho, porque eu sempre evitava sair de casa. Nunca gostei de multidão, de barulho, de lugar cheio. Era como se algo estivesse me puxando para lá — e agora eu sei que era Deus.
+  </p>
+</div>
+
+<div class="block">
+  <img src="IMG/Foto4-2.png" alt="Foto 4-2">
+  <p>
+    No mercado, enquanto procurava o shampoo do Cristiano Ronaldo (no final não tinha ele), meus olhos pararam em uma prateleira. Ela estava ali — organizando xampus, parecendo-me triste e cansada. Meu coração disparou. Eu queria falar com ela, era ela cara, era ela ali a menina que vi na Etec. Só que eu quis fugir. Tudo em mim gritava "volta", mas algo maior me empurrou para frente. Ainda assim, hesitei, desobedeci a voz dentro de mim e fui embora.
+    <br><br>
+    Mas logo após minha mãe me mandou buscar água, e foi nesse caminho que cruzei com ela de novo (foi estranho para falar a verdade). Dessa vez, eu fui sem ver, só fui (até hoje eu realmente não entendo). Aproximei-me, tentando parecer tranquilo, mas por dentro estava desmoronando de nervoso. Falei: “Boa noite, tudo bem? Você é a menina da Etec?”
+  </p>
+</div>
+
+<div class="block">
+  <img src="IMG/Foto 4-3.png" alt="Foto 4-3">
+  <p>
+    Ela olhou surpresa, mas sorriu. “Eu estudava lá, por quê?”, "É que eu te vi lá" — respondi (Ela ficou feliz com isso, só soube depois). Conversamos por alguns segundos. Ela me falou do curso técnico, e eu contei que fazia Desenvolvimento de Sistemas. Me despedi rápido. Estava tremendo. Disse: “Desculpa incomodar. Tchau.”
+    <br><br>
+    Mas assim que saí, percebi que tinha esquecido o principal: de falar meu nome. Me senti grosso, só que quando percebi já tinha ido embora.
+    <br><br>
+    E foi assim… Em meio ao cansaço, ao pijama e à timidez, que dei o primeiro passo em direção ao que viria a ser um dos meus maiores presentes da minha vida.
+  </p>
+</div>
+
+  <div class="block">
+    <img src="IMG/Foto 5.png" alt="Foto 5">
+    <p>Voltei outras vezes ao mercado. Me desculpei com ela, “Desculpa por não ter dito meu nome antes. Que falta de educação.” Ela sorriu outra vez. “Não tem problema.” — “Me chamo Gabriel. E você?” — “Yasmin.” — “Prazer, Yasmin. Bom serviço. Fica com Deus.” — “Obrigada. Vai com Deus também". e os dois sorriram, e ela me contou mais tarde que me esperava o Nerd da etec(Fela me chamando de nerd) E numa dessas, a convidei para sair. Estranhamente… ela aceitou. Saí de lá pulando. E no primeiro dia, 01/05/2024, ela aceitou namorar comigo, cara era o nosso primeiro encontro nem conheciamos direito e ela aceitou, simplesmente "Quer namorar comigo", "A, quero", e logo após isso "O que fazemos agora?" "Eu não sei, nunca cheguei nessa parte" Aquele dia nem ela entendeu, mas simplesmente aceitou. E tudo começou ali.</p>
+  </div>
+
+  <div class="block">
+    <img src="IMG/Foto 6.png" alt="Foto 6">
+    <p>Yasmin era católica. E isso me encheu de alegria, pois eu era catolico praticante até os 15, depois eu me afastei da igreja mas nunca de Deus, por conta de meu pai ser policial ele não me deixava sair. Mas a fé dela despertou algo em mim. Voltei a buscar a Deus. Comecei a rezar mais, a pensar mais. Mas percebi que muitas vezes falava de Deus para inflar meu ego, e não para glorificá-Lo. Foi quando algo aconteceu. Em um momento de silêncio, como se fosse ao ar... Vi a silhueta de Santa Teresinha do Menino Jesus.</p>
+  </div>
+
+  <div class="block">
+    <img src="IMG/Foto7.png" alt="Foto 7">
+    <p>Não foi delírio. Era como se Deus me dissesse: “Aqui está alguém que viveu o amor com humildade. Aprende com ela.” Desde então, ela passou a habitar meu coração. Mesmo em meio aos pecados — luxúria, orgulho, arrogância — ela permanece. Me lembra que a santidade não começa na perfeição, mas na pequenez. Deus não espera que eu seja puro para se aproximar. É porque eu não sou digno que Ele vem atrás de mim.</p>
+  </div>
+
+<div class="block">
+  <img src="IMG/Foto8.png" alt="Foto 7">
+  <p>
+    Hoje sou muito grato a Deus, a Jesus, ao Espírito Santo, à Nossa Senhora e a Santa Teresinha.  
+    <br><br>
+    No fundo do meu coração, eu sei que tudo isso precisava acontecer. E sou grato também à Yasmin, porque — mesmo com Deus querendo que eu voltasse para a Igreja — foi ela que Ele colocou na minha vida como ponto de partida.
+    <br><br>
+    Mesmo entre brigas, desconfianças, pecados, lutas, raiva e mentiras, nós perdoamos um ao outro e crescemos. Ainda somos imaturos, é verdade — somos jovens —, mas se tem algo que eu posso afirmar é: hoje, e daqui para frente, vamos amar cada vez mais um ao outro.
+    <br><br>
+    📖 <strong>1 Coríntios 13, versículo 4:</strong><br>
+    <em>"O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha."</em><br>
+    <span style="font-size: 0.9em; color: #ccc;"><em>(Bíblia Católica – tradução da CNBB ou da Ave Maria)</em></span>
+  </p>
+</div>
+
+
+
+    <!-- 🎠 Carrossel 3D pequeno no final -->
+    <div class="carousel-container small-carousel">
+      <div class="carousel" id="carousel">
+        <img src="IMG/Fot1.jpeg" style="transform: rotateY(0deg) translateZ(260px);" data-desc="Esse dia eu dei a aliança a ela, foi algo tão embaraçoso, por que eu disse que ia dar um presente e ela achou que era um gatinho, ksksksk..">
+        <img src="IMG/Fot2.jpeg" style="transform: rotateY(45deg) translateZ(260px);" data-desc="Segundo encontro oficial entre nós, onde tomamos o divino Milk-Moo.">
+        <img src="IMG/Fot3.jpeg" style="transform: rotateY(90deg) translateZ(260px);" data-desc="Nossa Segunda foto, não lembro-me por que tirei ela assim, desde o começo dois doidos.">
+        <img src="IMG/Fot4.jpeg" style="transform: rotateY(135deg) translateZ(260px);" data-desc="Evento no CNA de festa junina, levei um arroz doce tão bom, que acabou no mesmo instante, foi um pouco vergonhoso, mas foi especial é claro.">
+        <img src="IMG/Fot5.jpeg" style="transform: rotateY(180deg) translateZ(260px);" data-desc="Alguém tem mania de tirar cravos, enquanto ela trabalhava na Água Branca no periodo da manhã, ela chegava meio dia, e vinha me tirar cravos, era legal mas muito engraçado, ela toda concentrada.">
+        <img src="IMG/Fot6.jpeg" style="transform: rotateY(225deg) translateZ(260px);" data-desc="Ficou muito Britney💅💅.">
+        <img src="IMG/Fot7.jpeg" style="transform: rotateY(270deg) translateZ(260px);" data-desc="Nossa ida a igreja de forma belissima(Minha camisa rasgou uns dias depois).">
+        <img src="IMG/Fot8.jpeg" style="transform: rotateY(315deg) translateZ(260px);" data-desc="Nossa primeira procissão, foi muito bom e gostoso, andar com as velas acesas.">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para exibir imagem expandida -->
+  <div class="modal" id="modal">
+    <img id="modal-img" src="" alt="Imagem ampliada">
+    <p id="modal-desc"></p>
+  </div>
+
+  <script>
+    // Botão "COMEÇAR"
+    const start = document.getElementById('start');
+    const intro = document.getElementById('intro');
+    const story = document.getElementById('story');
+
+    start.addEventListener('click', () => {
+      intro.style.transition = 'opacity 1s ease';
+      intro.style.opacity = '0';
+      setTimeout(() => {
+        intro.style.display = 'none';
+        story.classList.add('show');
+      }, 1000);
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalDesc = document.getElementById('modal-desc');
+    const carouselImages = document.querySelectorAll('.carousel img');
+    const carousel = document.getElementById('carousel');
+
+    carouselImages.forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        modalDesc.textContent = img.getAttribute('data-desc');
+        modal.classList.add('show');
+        carousel.style.animationPlayState = 'paused';
+      });
+    });
+
+
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target === modalDesc) {
+        modal.classList.remove('show');
+        carousel.style.animationPlayState = 'running';
+      }
+    });
+ // Bloqueio do clique direito
+    document.addEventListener('contextmenu', event => event.preventDefault());
+  </script>
+</body>
+</html>
